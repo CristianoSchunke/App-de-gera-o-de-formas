@@ -1,4 +1,4 @@
-
+import java.awt.Color;
 import java.awt.Graphics;
 
 public class Circulo extends Forma {
@@ -13,7 +13,6 @@ public class Circulo extends Forma {
     @Override
     public double calcularArea() {
         return Math.PI * raio * raio;
-
     }
 
     @Override
@@ -23,6 +22,9 @@ public class Circulo extends Forma {
 
     @Override
     public void desenhar(Graphics g) {
+        g.setColor(cor);
+        g.fillOval(x, y, getTamanho(), getTamanho());
+        g.setColor(Color.BLACK);
         g.drawOval(x, y, getTamanho(), getTamanho());
     }
 
