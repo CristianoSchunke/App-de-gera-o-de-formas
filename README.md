@@ -1,18 +1,37 @@
-## Getting Started
+## Contrato da classe Forma
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+### Classes
+| Classe | Papel |
+|--------|-------|
+| `Forma` | classe abstrata, mãe de todas as formas |
+| `Circulo`, `Quadrado`, `Triangulo` | estendem `Forma` |
+| `PainelDesenho` | estende `JPanel`, guarda e desenha as formas |
+| `JanelaPrincipal` | estende `JFrame`, monta a tela com os botões e o painel |
+| `App` | só tem o `main`, que cria a `JanelaPrincipal` |
 
-## Folder Structure
+### Forma (abstrata, implementa `Comparable<Forma>`)
+**Atributos**
+- `protected int x` e `protected int y`: canto superior esquerdo da forma na tela
 
-The workspace contains two folders by default, where:
+**Construtor**
+- `Forma(int x, int y)`
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+**Métodos**
+- `int getX()` e `int getY()`
+- `abstract double calcularArea()`: cada forma calcula a sua
+- `abstract int getTamanho()`: largura que a forma ocupa na tela (diâmetro ou lado),
+  usada pelo painel para sortear uma posição que caiba na tela
+- `abstract void desenhar(Graphics g)`: cada forma sabe se desenhar
+- `int compareTo(Forma outra)`: compara as formas pela área
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+### Filhas
+| Classe | Atributo próprio | Construtor |
+|--------|------------------|------------|
+| `Circulo` | `private int raio` | `Circulo(int x, int y, int raio)` |
+| `Quadrado` | `private int lado` | `Quadrado(int x, int y, int lado)` |
+| `Triangulo` (equilátero) | `private int lado` | `Triangulo(int x, int y, int lado)` |
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
-
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+### PainelDesenho
+- `private ArrayList<Forma> formas`
+- `public void addForma(Forma forma)`: adiciona, ordena pela área e pede o redesenho
+- `paintComponent(Graphics g)` sobrescrito: percorre a lista e chama `desenhar(g)` em cada forma
